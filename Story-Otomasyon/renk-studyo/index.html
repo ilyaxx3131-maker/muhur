@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mühür · Renk Stüdyosu</title>
+<meta name="studio" content="__TOKEN__">
+<link rel="stylesheet" href="studio.css">
+<script defer src="color.js"></script><script defer src="studio.js"></script>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true"><defs><linearGradient id="l" x2="1" y2="1"><stop stop-color="#bfffd4"/><stop offset="1" stop-color="#40b8b2"/></linearGradient></defs><g fill="url(#l)" id="mark"></g></svg><strong>Mühür</strong><span>Renk Stüdyosu</span></div>
+ <div class="actions">
+ <button id="open"><i data-i="plus"></i>Video aç</button><input id="file" type="file" accept=".mov,.mp4,.m4v" hidden>
+ <button id="export" class="primary"><i data-i="export"></i>Dışa aktar</button>
+ </div>
+</header>
+<main>
+ <aside id="looks">
+  <h2><i data-i="layers"></i>Görünümler</h2>
+  <div id="presets"></div>
+  <div class="sub"><span>Kaydettiklerim</span><button class="icon" title="Görünümü kaydet" id="add"><i data-i="plus"></i></button></div>
+  <div id="saved"></div>
+  <button id="save"><i data-i="bookmark"></i>Görünümü kaydet</button>
+  <div class="auto"><label><input id="auto" type="checkbox"><b></b>Otomatik uygula</label>
+  <div id="autoText">Yeni videolarda bu ayarları kullan.</div></div>
+ </aside>
+ <section id="editor">
+  <div class="toolbar"><div class="filename"><i data-i="film"></i><span id="clip">Video seç</span></div>
+   <div class="actions"><button id="compare" title="Önce ve sonra (K)" aria-pressed="false"><i data-i="split"></i><span>Karşılaştır</span></button>
+   <button id="full" class="icon" title="Tam ekran"><i data-i="full"></i></button></div>
+  </div>
+  <nav id="series" hidden aria-label="Story seçimi"><span>Dr. Kord</span></nav>
+  <div id="stage">
+   <button id="leaveFull" hidden title="Tam ekrandan çık (Esc)" aria-label="Küçült">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6"/></svg>
+    Küçült
+   </button>
+   <video id="source" playsinline muted loop hidden></video>
+   <div id="frame" hidden>
+    <canvas id="output"></canvas>
+    <video id="ink" muted playsinline preload="auto" hidden></video>
+    <div id="comparison" hidden><span>Önce</span><span>Sonra</span><div id="split"><b><i data-i="drag"></i></b></div></div>
+   </div>
+   <button id="empty">Videonu buraya sürükle veya seç</button>
+   <div id="loading" hidden>Video açılıyor…</div>
+  </div>
+  <div id="player">
+   <div id="transport">
+    <div class="time"><span id="now">00:00.00</span><span id="duration"></span></div>
+    <div class="controls"><button id="back" class="icon" title="Önceki kare (←)"><i data-i="back"></i></button>
+    <button id="play" title="Oynat / duraklat (Boşluk)"><i data-i="play"></i></button>
+    <button id="forward" class="icon" title="Sonraki kare (→)"><i data-i="forward"></i></button></div>
+    <button id="mute" class="icon" title="Ön izleme sesini aç / kapat"><i data-i="mute"></i></button>
+   </div>
+   <div id="strip"><div id="head"></div><input id="seek" aria-label="Video konumu" type="range" min="0" max="1" step="any" value="0"></div>
+   <div class="info"><span id="meta"></span><span><i data-i="lock"></i>Yerel çalışma</span></div>
+  </div>
+ </section>
+ <aside id="adjust">
+  <div class="row"><h2><i data-i="sliders"></i>Renk ayarları</h2><div class="actions">
+   <button class="icon" id="undo" title="Geri al (Ctrl + Z)"><i data-i="undo"></i></button>
+   <button class="icon" id="redo" title="Yinele (Ctrl + Y)"><i data-i="redo"></i></button>
+   <button class="icon" id="reset" title="Orijinale dön"><i data-i="reset"></i></button>
+  </div></div>
+  <div id="scope"><canvas id="hist" width="540" height="120"></canvas><div><span>0</span><span>RGB</span><span>255</span></div></div>
+  <div id="sliders"></div>
+  <div class="curve"><label for="curve">RGB eğrisi</label><select id="curve"><option value="linear">Doğrusal</option><option value="ariya">Ariya</option><option value="story">Story</option></select></div>
+  <small id="note">Değeri sıfırlamak için ayar adına çift tıkla.</small>
+ </aside>
+</main>
+<dialog id="saveDialog"><form id="form"><h2>Görünümü kaydet</h2>
+ <label>Görünüm adı<input type="text" id="name" required maxlength="42" autocomplete="off" placeholder="Örn. Klinik ışığı"></label>
+ <div class="actions"><button type="button" data-close>Vazgeç</button><button class="primary">Kaydet</button></div>
+</form></dialog>
+<dialog id="exportDialog"><h2>Dışa aktar</h2>
+ <div id="options"><button id="batch" hidden><i data-i="layers"></i><div>5 Story’ye uygula<small>Tek renk ayarıyla 5 ayrı MP4. Logo ve yazılar korunur.</small></div></button><button id="mp4"><i data-i="film"></i><div>MP4 video<small id="resolution"></small></div></button>
+ <button id="cube"><i data-i="layers"></i><div>Renk tablosu · .cube<small>Premiere Pro ve DaVinci Resolve için</small></div></button>
+ <small>Çıktılar proje içindeki Renk-Ciktilari klasörüne kaydedilir. Orijinal dosyan korunur.</small></div>
+ <div id="status" hidden><p id="progressText"></p><progress max="100" value="0"></progress></div>
+ <div class="actions"><button id="close" data-close>Kapat</button><button id="folder" class="primary" hidden>Klasörü aç</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

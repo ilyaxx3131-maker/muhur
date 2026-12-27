@@ -1,0 +1,4 @@
+interface:
+  display_name: "Akıllı Font Seçimi"
+  short_description: "Yüklü fontlarla aynı metnin üç gerçek örneğini sun"
+  default_prompt: "Başlığımı $akilli-font-secimi ile üç yerel fontta göster ve seçimimi bekle."

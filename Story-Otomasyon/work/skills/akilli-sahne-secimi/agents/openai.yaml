@@ -1,0 +1,4 @@
+interface:
+  display_name: "Akıllı Sahne Seçimi"
+  short_description: "Ham çekimleri incele ve zaman kodlu kurgu planı çıkar"
+  default_prompt: "$akilli-sahne-secimi ile tüm ham çekimleri incele ve en iyi anları seç."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Önce Anlat, Sonra Başla"
+  short_description: "İşe başlamadan planı açıkla ve onay bekle"
+  default_prompt: "Bu projede $once-anlat-sonra-basla ile önce ne anladığını ve planını anlat."

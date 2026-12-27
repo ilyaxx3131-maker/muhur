@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ariya Sinematik Renk Paketi"
+  short_description: "Videoya kayıtlı Lumetri renk ayarlarını uygula"
+  default_prompt: "Bu videoya $sinematik-renk paketini uygula."
